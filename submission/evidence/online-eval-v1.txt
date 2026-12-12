@@ -1,0 +1,6 @@
+$ python src/run.py eval --label production --out submission/reports/online-v1.json
+v1.yaml [sha256:417e8368e80dc27a] dataset ds-5db8ce9698
+  n=20 (chấm 20, coverage 100.0%) | score 78.3% [cat 100.0%, pri 55.0%, esc 80.0%] | json_valid 100.0% | tool_err 0.0% | p95 1062 ms | cost/item $0.000064
+  report: submission/reports/online-v1.json
+
+exit_code=0; elapsed_seconds=2.696599

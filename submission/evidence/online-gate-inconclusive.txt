@@ -1,0 +1,6 @@
+$ python src/run.py gate --baseline submission/reports/online-v1.json --candidate submission/reports/online-limit10.json --out submission/reports/online-gate-inconclusive.json
+
+GATE (gate-v1): INCONCLUSIVE
+  - candidate: n=10 < min_samples=15.
+
+exit_code=2; elapsed_seconds=0.060682

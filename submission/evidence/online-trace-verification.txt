@@ -1,0 +1,5 @@
+14 online eval reports; 270 ticket trace IDs.
+270 trace IDs confirmed through live observations API; missing=0.
+Raw eval API pages: 5.
+All four final CP1 trace IDs confirmed in cp1-langfuse-verified.json.
+Feedback query scoped to trace 2506fb02eeae3ebe856366967190c29e confirms user-feedback=1, NUMERIC.

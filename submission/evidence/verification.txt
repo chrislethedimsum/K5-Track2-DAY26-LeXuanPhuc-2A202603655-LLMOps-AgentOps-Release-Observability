@@ -1,6 +1,7 @@
-13 eval reports replay exactly: metrics and every ticket output.
-All 4 release gate reports match recomputed decisions and checks.
+27 eval reports replay exactly: metrics and every ticket output (14 online; 13 offline).
+All 8 release gate reports and both online CP3 gates match recomputed decisions/checks.
+28 protected starter files remain identical (ignoring checkout line endings).
 Hotfix exactly matches make-fault output for 2A202603655.
-23 protected files remain identical to the starter (ignoring checkout line endings).
-Registry digests match; production is v2; all 5 expected audit actions are present.
+Registry digests match; production is v2; audit has all five expected actions in order.
+pytest -q: 74 passed; CP1 py_compile passed (final code).
 Platform: macOS-15.7.8-arm64-arm-64bit; Python 3.12.16

@@ -1,0 +1,6 @@
+$ python src/run.py eval --label production --out submission/reports/online-production-hotfix.json
+v3-hotfix.yaml [sha256:6f7f8354df2317e7] dataset ds-5db8ce9698
+  n=20 (chấm 20, coverage 100.0%) | score 85.0% [cat 100.0%, pri 65.0%, esc 90.0%] | json_valid 100.0% | tool_err 100.0% | p95 2146 ms | cost/item $0.000088
+  report: submission/reports/online-production-hotfix.json
+
+exit_code=0; elapsed_seconds=2.782228

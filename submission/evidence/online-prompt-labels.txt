@@ -1,0 +1,4 @@
+Langfuse prompt version 1: labels=[]; digest=sha256:417e8368e80dc27a
+Langfuse prompt version 2: labels=['production']; digest=sha256:9ca4fd8312660432
+Langfuse prompt version 3: labels=['latest']; digest=sha256:6f7f8354df2317e7
+Confirmed production prompt version=2 through live API.

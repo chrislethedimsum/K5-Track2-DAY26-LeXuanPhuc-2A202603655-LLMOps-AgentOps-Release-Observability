@@ -1,0 +1,19 @@
+{
+  "data": [
+    {
+      "dataType": "NUMERIC",
+      "value": 1.0,
+      "id": "20f610a8684c7bfc",
+      "projectId": "cmxk456q700c2ad0krtcst50j",
+      "name": "user-feedback",
+      "source": "API",
+      "timestamp": "2026-12-12T08:08:29.366000Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T08:08:31Z",
+      "updatedAt": "2026-12-12T08:08:30.252000Z"
+    }
+  ],
+  "meta": {
+    "limit": 20
+  }
+}

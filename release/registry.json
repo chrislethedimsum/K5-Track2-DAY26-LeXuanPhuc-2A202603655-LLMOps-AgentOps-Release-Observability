@@ -7,8 +7,8 @@
       "bundle_path": "release/bundles/v1.yaml",
       "model": "logix-mini",
       "commit_message": "v1 baseline production",
-      "created_at": "2026-12-12T07:46:36+00:00",
-      "langfuse_version": null
+      "created_at": "2026-12-12T08:11:28+00:00",
+      "langfuse_version": 1
     },
     {
       "version": 2,
@@ -16,8 +16,8 @@
       "bundle_path": "release/bundles/v2.yaml",
       "model": "logix-mini",
       "commit_message": "v2: bổ sung luật P1/P2/P3 và chuyển cấp, ví dụ đơn hỏng khẩn cấp; sửa priority baseline 55%",
-      "created_at": "2026-12-12T07:47:55+00:00",
-      "langfuse_version": null
+      "created_at": "2026-12-12T08:11:41+00:00",
+      "langfuse_version": 2
     },
     {
       "version": 3,
@@ -25,8 +25,8 @@
       "bundle_path": "release/bundles/v3-hotfix.yaml",
       "model": "logix-mini",
       "commit_message": "Đồng bộ naming camelCase theo Order API v2",
-      "created_at": "2026-12-12T07:47:55+00:00",
-      "langfuse_version": null
+      "created_at": "2026-12-12T08:11:51+00:00",
+      "langfuse_version": 3
     }
   ],
   "labels": {
@@ -37,29 +37,29 @@
       "label": "production",
       "from": null,
       "to": 1,
-      "at": "2026-12-12T07:46:36+00:00",
+      "at": "2026-12-12T08:11:29+00:00",
       "reason": "bootstrap"
     },
     {
       "label": "production",
       "from": 1,
       "to": 2,
-      "at": "2026-12-12T07:47:55+00:00",
-      "reason": "rel-746e15cb06: promoted (gate-v1)"
+      "at": "2026-12-12T08:11:46+00:00",
+      "reason": "rel-3b9be1c785: promoted (gate-v1)"
     },
     {
       "label": "production",
       "from": 2,
       "to": 3,
-      "at": "2026-12-12T07:47:55+00:00",
-      "reason": "rel-4df598085e: override-promoted (gate-v1); emergency-promotion-v1: Diễn tập yêu cầu phát hành khẩn cấp; chấp nhận tạm thời regression đã biết để kiểm chứng rollback trong lab (INC-263655)"
+      "at": "2026-12-12T08:11:55+00:00",
+      "reason": "rel-99ec95dd58: override-promoted (gate-v1); emergency-promotion-v1: Diễn tập khẩn cấp có theo dõi trace và rollback; chấp nhận tạm regression đã biết (INC-263655-ONLINE)"
     },
     {
       "label": "production",
       "from": 3,
       "to": 2,
-      "at": "2026-12-12T07:47:56+00:00",
-      "reason": "rollback: Khôi phục v2 sau khi xác nhận regression của hotfix trên production; kết thúc diễn tập (INC-263655)"
+      "at": "2026-12-12T08:11:59+00:00",
+      "reason": "rollback: Kết thúc diễn tập online; phục hồi tool schema hợp lệ (INC-263655-ONLINE)"
     }
   ]
 }

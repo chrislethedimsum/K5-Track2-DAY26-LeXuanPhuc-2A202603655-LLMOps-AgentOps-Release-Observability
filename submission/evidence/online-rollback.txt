@@ -1,0 +1,4 @@
+$ python src/run.py rollback --to-version 2 --reason Kết thúc diễn tập online; phục hồi tool schema hợp lệ --ticket INC-263655-ONLINE
+Đã rollback: production -> v2 (release rel-2f115101d7)
+
+exit_code=0; elapsed_seconds=0.830196

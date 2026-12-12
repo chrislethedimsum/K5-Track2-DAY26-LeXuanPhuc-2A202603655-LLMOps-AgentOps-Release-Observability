@@ -1,0 +1,8 @@
+$ python src/run.py diff --a release/bundles/v2.yaml --b release/bundles/v3-hotfix.yaml
+v2.yaml sha256:9ca4fd8312660432  vs  v3-hotfix.yaml sha256:6f7f8354df2317e7
+Trường pinned khác nhau: ['tools']
+  tools:
+    - [{"name": "lookup_order", "description": "Tra trạng thái và lịch sử vận chuyển của một đơn hàng.", "parameters": {"order_id": "string"}}]
+    + [{"name": "lookup_order", "description": "Tra trạng thái và lịch sử vận chuyển của một đơn hàng.", "parameters": {"orderId": "string"}}]
+
+exit_code=0; elapsed_seconds=0.057486

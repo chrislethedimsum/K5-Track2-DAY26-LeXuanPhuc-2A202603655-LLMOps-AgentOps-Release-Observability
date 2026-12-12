@@ -1,0 +1,14 @@
+$ python src/run.py status
+production -> v2 sha256:9ca4fd8312660432 (release/bundles/v2.yaml)
+  v1 sha256:417e8368e80dc27a logix-mini release/bundles/v1.yaml | v1 baseline production
+  v2 sha256:9ca4fd8312660432 logix-mini release/bundles/v2.yaml | v2: bổ sung luật P1/P2/P3 và chuyển cấp, ví dụ đơn hỏng khẩn cấp; sửa priority baseline 55% <- production
+  v3 sha256:6f7f8354df2317e7 logix-mini release/bundles/v3-hotfix.yaml | Đồng bộ naming camelCase theo Order API v2
+
+Audit gần nhất:
+  2026-12-12T07:47:55+00:00 rel-66fe3fcbf1 INCONCLUSIVE paused             v2 -> production v1
+  2026-12-12T07:47:55+00:00 rel-746e15cb06 PASS         promoted           v2 -> production v2
+  2026-12-12T07:47:55+00:00 rel-47ab9d5824 FAIL         blocked            v3 -> production v2
+  2026-12-12T07:47:55+00:00 rel-4df598085e FAIL         override-promoted  v3 -> production v3
+  2026-12-12T07:47:56+00:00 rel-aa340f82ed ROLLBACK     rolled-back        v2 -> production v2
+
+exit_code=0; elapsed_seconds=0.060156

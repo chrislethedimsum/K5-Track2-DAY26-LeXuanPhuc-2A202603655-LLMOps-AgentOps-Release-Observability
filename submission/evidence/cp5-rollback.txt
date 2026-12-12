@@ -1,0 +1,4 @@
+$ python src/run.py rollback --to-version 2 --reason Khôi phục v2 sau khi xác nhận regression của hotfix trên production; kết thúc diễn tập --ticket INC-263655
+Đã rollback: production -> v2 (release rel-aa340f82ed)
+
+exit_code=0; elapsed_seconds=0.054253

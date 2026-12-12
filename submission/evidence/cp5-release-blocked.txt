@@ -1,0 +1,19 @@
+$ python src/run.py release --candidate release/bundles/v3-hotfix.yaml
+[trace] Chưa có key Langfuse trong .env -> chạy không gửi trace.
+baseline : n=20 (chấm 20, coverage 100.0%) | score 95.0% [cat 100.0%, pri 95.0%, esc 90.0%] | json_valid 100.0% | tool_err 0.0% | p95 1126 ms | cost/item $0.000088
+candidate: n=20 (chấm 20, coverage 100.0%) | score 85.0% [cat 100.0%, pri 65.0%, esc 90.0%] | json_valid 100.0% | tool_err 100.0% | p95 2146 ms | cost/item $0.000088
+
+GATE (gate-v1): FAIL
+  [OK ] json_valid_rate          1.0000 >= 0.95
+  [X  ] tool_error_rate          1.0000 <= 0.05
+  [X  ] score_drop               0.1000 <= 0.02
+  [X  ] p95_latency_ratio        1.9062 <= 1.3
+  [OK ] cost_ratio               1.0000 <= 2.0
+  - tool_error_rate: 1.000000 không đạt <= 0.05.
+  - score_drop: 0.100000 không đạt <= 0.02.
+  - p95_latency_ratio: 1.906183 không đạt <= 1.3.
+
+=> BLOCKED | release rel-47ab9d5824 | candidate v3 | production hiện tại: v2
+   evidence: {'baseline': 'submission/reports/rel-47ab9d5824-baseline.json', 'candidate': 'submission/reports/rel-47ab9d5824-candidate.json', 'gate': 'submission/reports/rel-47ab9d5824-gate.json'}
+
+exit_code=0; elapsed_seconds=0.064215

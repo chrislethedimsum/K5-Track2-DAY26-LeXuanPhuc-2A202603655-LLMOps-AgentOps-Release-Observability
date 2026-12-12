@@ -1,0 +1,65 @@
+{
+  "name": "logix-ops-triage",
+  "versions": [
+    {
+      "version": 1,
+      "digest": "sha256:417e8368e80dc27a",
+      "bundle_path": "release/bundles/v1.yaml",
+      "model": "logix-mini",
+      "commit_message": "v1 baseline production",
+      "created_at": "2026-12-12T07:46:36+00:00",
+      "langfuse_version": null
+    },
+    {
+      "version": 2,
+      "digest": "sha256:9ca4fd8312660432",
+      "bundle_path": "release/bundles/v2.yaml",
+      "model": "logix-mini",
+      "commit_message": "v2: bổ sung luật P1/P2/P3 và chuyển cấp, ví dụ đơn hỏng khẩn cấp; sửa priority baseline 55%",
+      "created_at": "2026-12-12T07:47:55+00:00",
+      "langfuse_version": null
+    },
+    {
+      "version": 3,
+      "digest": "sha256:6f7f8354df2317e7",
+      "bundle_path": "release/bundles/v3-hotfix.yaml",
+      "model": "logix-mini",
+      "commit_message": "Đồng bộ naming camelCase theo Order API v2",
+      "created_at": "2026-12-12T07:47:55+00:00",
+      "langfuse_version": null
+    }
+  ],
+  "labels": {
+    "production": 2
+  },
+  "label_history": [
+    {
+      "label": "production",
+      "from": null,
+      "to": 1,
+      "at": "2026-12-12T07:46:36+00:00",
+      "reason": "bootstrap"
+    },
+    {
+      "label": "production",
+      "from": 1,
+      "to": 2,
+      "at": "2026-12-12T07:47:55+00:00",
+      "reason": "rel-746e15cb06: promoted (gate-v1)"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T07:47:55+00:00",
+      "reason": "rel-4df598085e: override-promoted (gate-v1); emergency-promotion-v1: Diễn tập yêu cầu phát hành khẩn cấp; chấp nhận tạm thời regression đã biết để kiểm chứng rollback trong lab (INC-263655)"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T07:47:56+00:00",
+      "reason": "rollback: Khôi phục v2 sau khi xác nhận regression của hotfix trên production; kết thúc diễn tập (INC-263655)"
+    }
+  ]
+}

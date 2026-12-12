@@ -1,0 +1,6 @@
+13 eval reports replay exactly: metrics and every ticket output.
+All 4 release gate reports match recomputed decisions and checks.
+Hotfix exactly matches make-fault output for 2A202603655.
+23 protected files remain identical to the starter (ignoring checkout line endings).
+Registry digests match; production is v2; all 5 expected audit actions are present.
+Platform: macOS-15.7.8-arm64-arm-64bit; Python 3.12.16

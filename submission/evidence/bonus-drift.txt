@@ -1,0 +1,10 @@
+$ python src/run.py drift
+category      của bạn   cao điểm
+  giao_tre       30.0%    57.5%
+  hang_hong      25.0%     5.0%
+  sai_dia_chi    30.0%    17.5%
+  hoan_tien      10.0%    10.0%
+  khac            5.0%    10.0%
+PSI = 0.6028 -> drift
+
+exit_code=0; elapsed_seconds=0.057410

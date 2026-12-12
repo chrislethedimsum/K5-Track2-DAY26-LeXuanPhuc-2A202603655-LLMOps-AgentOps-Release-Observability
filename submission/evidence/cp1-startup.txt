@@ -1,0 +1,1 @@
+Thiếu biến môi trường: LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY, OPENAI_API_KEY -> điền vào /Users/chris/Desktop/documents/uni/ai thuc chien/lab 26/K5-Track2-DAY26-LeXuanPhuc-2A202603655-LLMOps-AgentOps-Release-Observability/.env

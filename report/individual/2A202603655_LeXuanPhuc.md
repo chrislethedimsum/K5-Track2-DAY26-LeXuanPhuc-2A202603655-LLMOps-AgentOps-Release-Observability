@@ -6,7 +6,7 @@
 
 - Họ tên: Lê Xuân Phúc.
 - MSSV: `2A202603655`, trùng `student.yaml`.
-- Email: chưa cung cấp.
+- Email: 26ai.phuclx@vinuni.edu.vn.
 - Repository: [K5-Track2-DAY26-LeXuanPhuc-2A202603655-LLMOps-AgentOps-Release-Observability](https://github.com/chrislethedimsum/K5-Track2-DAY26-LeXuanPhuc-2A202603655-LLMOps-AgentOps-Release-Observability).
 - Dataset chính: `ds-5db8ce9698`, 20 ticket; dataset peak dùng cho eval: `ds-baf572ae6d`, 20 ticket.
 - Môi trường: macOS 15.7.8 arm64, Python 3.12.16, `.venv`; CI chạy Ubuntu / Python 3.11.
@@ -29,12 +29,12 @@ Theo lựa chọn dùng OpenAI, CP1 có adapter `OpenAILlm`, nhận `ADK_PROVIDE
 
 Lệnh `python src/part1_adk_tracing.py` đã chạy hết với OpenAI, exit code 0; [log gốc](../../submission/evidence/cp1-online.txt), [observations từ API](../../submission/evidence/cp1-langfuse-verified.json), [feedback từ API](../../submission/evidence/cp1-feedback-final.json). Các trace ngày 12/12/2026, khoảng 15:19 GMT+7:
 
-| Example | Trace ID | Minh chứng |
-|---|---|---|
-| 1 — tool | `24ff1d14e08f56b78476ae6b3ec17e66` | [Ảnh span say_hello](../../submission/evidence/cp1-example1-tool.png) |
-| 2 — named trace | `56c9c643bfd4bc2239550bccd84fc4cd` | [Ảnh tên, tags, metadata](../../submission/evidence/cp1-example2-metadata.png) |
-| 3 — pipeline | `94e24f923a2d9f7974fe31b71162630c` | [Ảnh hai agent, 284 tokens](../../submission/evidence/cp1-example3-pipeline.png) |
-| 4 — feedback | `2506fb02eeae3ebe856366967190c29e` | [Ảnh adk-request và user-feedback=1](../../submission/evidence/cp1-example4-score.png) |
+| Example         | Trace ID                           | Minh chứng                                                                             |
+| --------------- | ---------------------------------- | -------------------------------------------------------------------------------------- |
+| 1 — tool        | `24ff1d14e08f56b78476ae6b3ec17e66` | [Ảnh span say_hello](../../submission/evidence/cp1-example1-tool.png)                  |
+| 2 — named trace | `56c9c643bfd4bc2239550bccd84fc4cd` | [Ảnh tên, tags, metadata](../../submission/evidence/cp1-example2-metadata.png)         |
+| 3 — pipeline    | `94e24f923a2d9f7974fe31b71162630c` | [Ảnh hai agent, 284 tokens](../../submission/evidence/cp1-example3-pipeline.png)       |
+| 4 — feedback    | `2506fb02eeae3ebe856366967190c29e` | [Ảnh adk-request và user-feedback=1](../../submission/evidence/cp1-example4-score.png) |
 
 Researcher trả hai ý về quan sát/debug ứng dụng LLM và các tính năng tracing/latency/error; writer tóm tắt đúng hai ý đó thành một câu. Các span `agent_run [researcher]`, `agent_run [writer]` và `call_llm` tách riêng trong cùng trace. Example 2/3 dùng thêm root span có tên rõ ràng để tên hiển thị đúng trên UI Langfuse SDK 4.18.
 
@@ -48,24 +48,24 @@ Digest bao gồm đúng các trường có mặt trong `model`, `params`, `promp
 
 [Report baseline v1](../../submission/reports/online-v1.json):
 
-| Metric | Baseline v1 |
-|---|---:|
+| Metric                |    Baseline v1 |
+| --------------------- | -------------: |
 | n / scored / coverage | 20 / 20 / 100% |
-| category accuracy | 100% |
-| priority accuracy | 55% |
-| escalate accuracy | 80% |
-| score | 0.783333 |
-| JSON hợp lệ | 100% |
-| tool error | 0% |
-| p95 latency | 1062.4 ms |
-| cost/item | $0.000064 |
+| category accuracy     |           100% |
+| priority accuracy     |            55% |
+| escalate accuracy     |            80% |
+| score                 |       0.783333 |
+| JSON hợp lệ           |           100% |
+| tool error            |             0% |
+| p95 latency           |      1062.4 ms |
+| cost/item             |      $0.000064 |
 
 Field yếu nhất là **priority: 11/20 đúng**. Hai ví dụ trực tiếp từ report và gold của dữ liệu:
 
-| Ticket | Gold priority | Output v1 | Vấn đề |
-|---|---|---|---|
-| T002 | P2 | P3 | Ticket sai địa chỉ cần xử lý bị hạ ưu tiên |
-| T021 | P1 | P3 | Hàng hỏng nghiêm trọng bị xếp mức thấp nhất |
+| Ticket | Gold priority | Output v1 | Vấn đề                                      |
+| ------ | ------------- | --------- | ------------------------------------------- |
+| T002   | P2            | P3        | Ticket sai địa chỉ cần xử lý bị hạ ưu tiên  |
+| T021   | P1            | P3        | Hàng hỏng nghiêm trọng bị xếp mức thấp nhất |
 
 [Ảnh lọc version v1-417e8368](../../submission/evidence/cp2-filter-v1.png), [metadata version/digest của v1](../../submission/evidence/cp2-v1-version.png). Hai trace minh họa khớp `online-v1.json`:
 
@@ -106,16 +106,16 @@ So với baseline giữ được chất lượng đã có. Một candidate có s
 
 Digest: `sha256:9ca4fd8312660432`. [Report promote candidate](../../submission/reports/rel-3b9be1c785-candidate.json), [gate](../../submission/reports/rel-3b9be1c785-gate.json).
 
-| Metric | v1 | v2 | Thay đổi |
-|---|---:|---:|---:|
-| score | 78.3333% | 95% | +16.6667 điểm % |
-| category accuracy | 100% | 100% | 0 |
-| priority accuracy | 55% | 95% | +40 điểm % |
-| escalate accuracy | 80% | 90% | +10 điểm % |
-| JSON hợp lệ | 100% | 100% | 0 |
-| tool error | 0% | 0% | 0 |
-| p95 latency | 1062.4 ms | 1125.6 ms | +63.2 ms (+5.95%) |
-| cost/item | $0.000064 | $0.000088 | +$0.000024 (+37.5%) |
+| Metric            |        v1 |        v2 |            Thay đổi |
+| ----------------- | --------: | --------: | ------------------: |
+| score             |  78.3333% |       95% |     +16.6667 điểm % |
+| category accuracy |      100% |      100% |                   0 |
+| priority accuracy |       55% |       95% |          +40 điểm % |
+| escalate accuracy |       80% |       90% |          +10 điểm % |
+| JSON hợp lệ       |      100% |      100% |                   0 |
+| tool error        |        0% |        0% |                   0 |
+| p95 latency       | 1062.4 ms | 1125.6 ms |   +63.2 ms (+5.95%) |
+| cost/item         | $0.000064 | $0.000088 | +$0.000024 (+37.5%) |
 
 Prompt dài hơn làm tăng token đầu vào. Latency ratio `1.059488 <= 1.3`; cost ratio `1.375 <= 2.0`, còn dư lần lượt khoảng 24.05 và 62.5 điểm % so với mức tăng tối đa. Không đổi sang model pro. Đây là cost/latency mô phỏng trong lab, không phải hóa đơn hay latency thực đo của OpenAI.
 
@@ -125,10 +125,10 @@ Prompt dài hơn làm tăng token đầu vào. Latency ratio `1.059488 <= 1.3`; 
 
 So cùng ticket T002: v1 trả P3 sai, v2 trả P2 đúng. T021: v1 P3 sai, v2 P1 đúng. Các trace v2 trong [online-v2.json](../../submission/reports/online-v2.json):
 
-| Ticket | Trace v1 | Trace v2 | Ảnh v2 |
-|---|---|---|---|
-| T002 | `4c9f486ee06504ba8c034bcbea99f73e` | `c49033209412e0e03f48e25bfd44d8aa` | [P2 đúng](../../submission/evidence/cp4-v2-T002.png) |
-| T021 | `1fe98e29b62a6e95716eac9f3b0a0cc8` | `59c3761d406963895c5d128f257e4054` | [P1 đúng](../../submission/evidence/cp4-v2-T021.png) |
+| Ticket | Trace v1                           | Trace v2                           | Ảnh v2                                               |
+| ------ | ---------------------------------- | ---------------------------------- | ---------------------------------------------------- |
+| T002   | `4c9f486ee06504ba8c034bcbea99f73e` | `c49033209412e0e03f48e25bfd44d8aa` | [P2 đúng](../../submission/evidence/cp4-v2-T002.png) |
+| T021   | `1fe98e29b62a6e95716eac9f3b0a0cc8` | `59c3761d406963895c5d128f257e4054` | [P1 đúng](../../submission/evidence/cp4-v2-T021.png) |
 
 Lượt CLI online diễn ra sau CI. CI chạy mock offline độc lập và cho cùng số liệu; đây là thực nghiệm phát hành bundle trong lab, không phải triển khai dịch vụ khách hàng.
 
@@ -136,17 +136,17 @@ Lượt CLI online diễn ra sau CI. CI chạy mock offline độc lập và cho
 
 ### Timeline thực nghiệm (GMT+7, 12/12/2026)
 
-| Giờ | Sự kiện | Release ID / bằng chứng |
-|---|---|---|
-| 14:53:47 | Merge PR v2 sau check xanh | PR #1 / run 48949248329 |
-| 14:56:01 | CI hotfix exit 1, không merge | PR #2 / run 48949537733 |
-| 15:11:29 | Init online, production v1 | registry / Langfuse prompt version 1 |
-| 15:11:41 | V2 paused vì coverage 60% | `rel-cf7a329b7c` |
-| 15:11:46 | V2 promoted sau eval đầy đủ | `rel-3b9be1c785` |
-| 15:11:51 | Hotfix bị gate chặn | `rel-0ef8f7afd7`, blocked |
-| 15:11:56 | Override có reason và ticket | `rel-99ec95dd58`, override-promoted |
-| 15:11:57–58 | Eval production v3 xác nhận regression | `online-production-hotfix.json` |
-| 15:11:59 | Rollback production về v2 | `rel-2f115101d7` |
+| Giờ         | Sự kiện                                | Release ID / bằng chứng              |
+| ----------- | -------------------------------------- | ------------------------------------ |
+| 14:53:47    | Merge PR v2 sau check xanh             | PR #1 / run 48949248329              |
+| 14:56:01    | CI hotfix exit 1, không merge          | PR #2 / run 48949537733              |
+| 15:11:29    | Init online, production v1             | registry / Langfuse prompt version 1 |
+| 15:11:41    | V2 paused vì coverage 60%              | `rel-cf7a329b7c`                     |
+| 15:11:46    | V2 promoted sau eval đầy đủ            | `rel-3b9be1c785`                     |
+| 15:11:51    | Hotfix bị gate chặn                    | `rel-0ef8f7afd7`, blocked            |
+| 15:11:56    | Override có reason và ticket           | `rel-99ec95dd58`, override-promoted  |
+| 15:11:57–58 | Eval production v3 xác nhận regression | `online-production-hotfix.json`      |
+| 15:11:59    | Rollback production về v2              | `rel-2f115101d7`                     |
 
 Bảng này dùng cùng một lượt online với [audit chính](../../release/audit_log.jsonl) và [registry chính](../../release/registry.json). Audit chỉ lưu tới giây; thời gian tiến trình rollback đo riêng. Bộ audit/registry offline trước đó được giữ nguyên trong [offline-release](../../submission/evidence/offline-release/) để đối chiếu; không trộn dòng audit hai lượt.
 
@@ -154,10 +154,10 @@ Hotfix digest `sha256:6f7f8354df2317e7`, commit message “Đồng bộ naming c
 
 Backend vẫn cần `order_id`, nên schema mới gây lỗi tool. [Report bị chặn](../../submission/reports/rel-0ef8f7afd7-candidate.json) cho thấy các ticket cần lookup đều `tool_error: true`. Hai biểu hiện cụ thể:
 
-| Ticket | Gold | v2 | Hotfix | Latency/tool |
-|---|---|---|---|---|
-| T002 | priority=P2 | P2 | P3 | `needs_lookup=true`, hotfix tool_error=true |
-| T039 | priority=P1 | P1 | P2 | `needs_lookup=true`, hotfix tool_error=true |
+| Ticket | Gold        | v2  | Hotfix | Latency/tool                                |
+| ------ | ----------- | --- | ------ | ------------------------------------------- |
+| T002   | priority=P2 | P2  | P3     | `needs_lookup=true`, hotfix tool_error=true |
+| T039   | priority=P1 | P1  | P2     | `needs_lookup=true`, hotfix tool_error=true |
 
 Chuỗi bằng chứng: diff schema → tool span lỗi `400 Bad Request: missing required parameter 'order_id'` → output priority sai → metric/gate hỏng. Hai trace của chính lần **BLOCKED**, version `cand-6f7f8354`, khớp report candidate:
 
@@ -167,14 +167,14 @@ Chuỗi bằng chứng: diff schema → tool span lỗi `400 Bad Request: missin
 
 Sau override, [online-production-hotfix.json](../../submission/reports/online-production-hotfix.json) ghi version `v3-6f7f8354`; T002 có trace `13a1714ac0dba96bb0d6b67fccef5f75` ([output](../../submission/evidence/cp5-hotfix-T002.png), [tool](../../submission/evidence/cp5-hotfix-T002-tool.png)); T039 có trace `0a08fe535d3db3883e1e16a4e4817cd9` ([output](../../submission/evidence/cp5-hotfix-T039.png), [tool](../../submission/evidence/cp5-hotfix-T039-tool.png)). Cả hai vẫn lỗi, xác nhận override chỉ đổi quyền phát hành, không sửa chất lượng.
 
-| Check / metric | v2 | Hotfix | Ngưỡng / kết quả |
-|---|---:|---:|---|
-| score | 0.95 | 0.85 | drop 0.10 > 0.02: FAIL |
-| priority accuracy | 95% | 65% | giảm 30 điểm % |
-| tool_error_rate | 0 | 1.0 | 1.0 > 0.05: FAIL |
-| p95 latency | 1125.6 ms | 2145.6 ms | ratio 1.906183 > 1.3: FAIL |
-| json_valid_rate | 1.0 | 1.0 | >= 0.95: PASS |
-| cost/item | $0.000088 | $0.000088 | ratio 1.0 <= 2.0: PASS |
+| Check / metric    |        v2 |    Hotfix | Ngưỡng / kết quả           |
+| ----------------- | --------: | --------: | -------------------------- |
+| score             |      0.95 |      0.85 | drop 0.10 > 0.02: FAIL     |
+| priority accuracy |       95% |       65% | giảm 30 điểm %             |
+| tool_error_rate   |         0 |       1.0 | 1.0 > 0.05: FAIL           |
+| p95 latency       | 1125.6 ms | 2145.6 ms | ratio 1.906183 > 1.3: FAIL |
+| json_valid_rate   |       1.0 |       1.0 | >= 0.95: PASS              |
+| cost/item         | $0.000088 | $0.000088 | ratio 1.0 <= 2.0: PASS     |
 
 [PR #2](https://github.com/chrislethedimsum/K5-Track2-DAY26-LeXuanPhuc-2A202603655-LLMOps-AgentOps-Release-Observability/pull/2) có check đỏ, **không merge**. [Ảnh Actions đỏ](../../submission/evidence/cp5-actions-red.png), [log gốc](../../submission/evidence/cp5-github-actions.txt). File hotfix trong bài nộp là artifact điều tra; production cuối vẫn trỏ v2.
 
@@ -210,13 +210,13 @@ Hash ổn định vẫn chưa đủ nếu mỗi lượt so bucket với percent 
 
 [Log drift](../../submission/evidence/bonus-drift.txt): **PSI=0.6028310848**, mức `drift` (>0.2).
 
-| Category | Main của MSSV (20) | Toàn bộ peak (40) |
-|---|---:|---:|
-| giao_tre | 30% | 57.5% |
-| hang_hong | 25% | 5% |
-| sai_dia_chi | 30% | 17.5% |
-| hoan_tien | 10% | 10% |
-| khac | 5% | 10% |
+| Category    | Main của MSSV (20) | Toàn bộ peak (40) |
+| ----------- | -----------------: | ----------------: |
+| giao_tre    |                30% |             57.5% |
+| hang_hong   |                25% |                5% |
+| sai_dia_chi |                30% |             17.5% |
+| hoan_tien   |                10% |               10% |
+| khac        |                 5% |               10% |
 
 Lệnh `drift` dùng toàn bộ 40 ticket peak. Lệnh `eval --dataset peak` chọn 20 ticket theo MSSV, không phải chính tập 40 ticket dùng tính PSI; tránh diễn giải hai tập thành một. [Report eval peak](../../submission/reports/online-v2-peak.json) với cùng digest v2 cho score `0.916667` so với main `0.95`, category 85% so với 100%, priority 95% không đổi, escalate 95% so với 90%, JSON 95% so với 100%, p95 1133.3 ms, cost/item $0.000088.
 
@@ -236,16 +236,16 @@ Bundle không đổi nhưng thành phần/độ khó ticket đổi vẫn làm me
 
 Tự đánh giá theo bằng chứng đã kiểm tra, chưa phải điểm coach; test ẩn và vấn đáp có thể thay đổi kết quả:
 
-| Tiêu chí | Tự chấm | Lý do |
-|---|---:|---|
-| C1 | 10/10 | Bốn trace/ảnh thật, tags/metadata, pipeline, feedback; giải thích async theo phiên bản |
-| C2 | 15/15 | Digest bất biến, replay khớp, ảnh lọc version và hai trace priority sai |
-| C3 | 25/25 | 3 quyết định, đủ 5 check, hai log gate, test biên |
-| C4 | 20/20 | V2 PASS, metric/đánh đổi, audit, CI xanh và ảnh so trace |
-| C5 | 20/20 | Diff/schema, hai trace candidate lỗi, CI đỏ, override/rollback, production v2 |
-| C6 | 7/10 | Tên/artifact/ảnh/báo cáo đủ; còn email và người học tự nộp link LMS |
-| Tổng tự đánh giá | 97/100 | Phụ thuộc test ẩn, vấn đáp và bước nộp bài |
-| Bonus | B1: 5/5; B2: 5/5 | Code, ba test canary, PSI và report peak; phụ thuộc test ẩn |
+| Tiêu chí         |          Tự chấm | Lý do                                                                                  |
+| ---------------- | ---------------: | -------------------------------------------------------------------------------------- |
+| C1               |            10/10 | Bốn trace/ảnh thật, tags/metadata, pipeline, feedback; giải thích async theo phiên bản |
+| C2               |            15/15 | Digest bất biến, replay khớp, ảnh lọc version và hai trace priority sai                |
+| C3               |            25/25 | 3 quyết định, đủ 5 check, hai log gate, test biên                                      |
+| C4               |            20/20 | V2 PASS, metric/đánh đổi, audit, CI xanh và ảnh so trace                               |
+| C5               |            20/20 | Diff/schema, hai trace candidate lỗi, CI đỏ, override/rollback, production v2          |
+| C6               |             7/10 | Tên/artifact/ảnh/báo cáo đủ; còn email và người học tự nộp link LMS                    |
+| Tổng tự đánh giá |           97/100 | Phụ thuộc test ẩn, vấn đáp và bước nộp bài                                             |
+| Bonus            | B1: 5/5; B2: 5/5 | Code, ba test canary, PSI và report peak; phụ thuộc test ẩn                            |
 
 Điều học được: kiểm chất lượng, quyền phát hành và truy vết là ba việc liên quan nhưng khác nhau. Ví dụ hotfix score vẫn 85% và JSON hợp lệ 100%, nhưng 100% lookup lỗi; cần check tool và so baseline mới mô tả đầy đủ tác động. Trạng thái thiếu bằng chứng phải dừng, override vẫn giữ FAIL và luôn để lại đường quay về version tốt.
 

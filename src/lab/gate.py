@@ -72,7 +72,7 @@ def decide(baseline: dict, candidate: dict, policy: dict) -> dict:
         n, coverage = metrics.get("n"), metrics.get("judge_coverage")
         if isinstance(n, (int, float)) and n < policy["min_samples"]:
             reasons.append(f"{label}: n={n} < min_samples={policy['min_samples']}.")
-        if isinstance(coverage, (int, float)) and coverage < policy["min_judge_coverage"] - EPS:
+        if isinstance(coverage, (int, float)) and coverage < policy["min_judge_coverage"]:
             reasons.append(f"{label}: judge_coverage={coverage} < min_judge_coverage={policy['min_judge_coverage']}.")
     for key in ("p95_latency_ms", "cost_per_item_usd"):
         value = baseline.get(key)
